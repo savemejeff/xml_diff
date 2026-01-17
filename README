@@ -1,0 +1,16 @@
+Yesterday at work, I had to deal with some UAT environment bug, it's
+tricky because I was not able to reproduce the issue and the only
+thing I can dig with is the audit log in Database. And that log is
+very hard to read: for each audit log, we have one oldXml and one
+newXml. As we humankind don't have the ability to find which part of
+the xml has been changed at a glance, I felt I need to write myself a
+tiny piece of tool to do it for me.
+
+1. Input would be two files, one contians the oldXmls, and the
+other one contains the newXmls. Each line is a xml object.
+
+2. First split each file by line. So we can have oldXml_i, newXml_i.
+
+3. Format each xml file, so the output diff can be human readable.
+
+4. Perform a diff between oldXml_i and newXml_i for each i in [0..N].
